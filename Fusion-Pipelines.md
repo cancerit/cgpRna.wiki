@@ -10,7 +10,7 @@ The pipelines have been developed in Perl and have been built in such a way that
 2. Farm friendly - additional command line args allow specific steps to be triggered in isolation
 
 # Usage
-*N.B. for full help instructions, run each script without input parameters*
+*N.B. for full help instructions, run each script without input parameters*  
 All three pipelines have the same basic usage and mandatory parameters:  
 
     <script> -s <sample-name> -o <output-directory> [file(s)...] e.g.
