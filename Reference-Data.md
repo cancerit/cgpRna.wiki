@@ -12,11 +12,34 @@ If you require reference data for alternative combinations of reference/gene bui
 The pre-generated reference data for cgpRna can be downloaded from the following location... TBD
 
 # Building reference data from scratch
-The reference data needs to have the following structure:  
+The reference data needs to have the following basic structure:  
 `<ref-data-root> / <species> / <reference-genome-build> / <gene-build>` e.g.  
-`../ref-data/human/GRCh38/77`
+`../ref-data/human/hg38/77`
+
+* Reference fasta (.fa) genome files and accompanying .fa.fai files should be placed under the reference-genome-build folder e.g. GRCh38.genome.fa and GRCh38.genome.fa.fai are under \<ref-data-root\>/human/GRCh38 in the pre-generated data set
+* A gtf file for the gene build version should be placed under the gene build folder e.g. Homo_sapiens.GRCh38.77.gtf is under \<ref-data-root\>/human/GRCh38/77
+
+If the reference genome contains Ensembl style chromosome names i.e. without chr as the prefix, and you intend to run the tophat-fusion pipeline, then you will also need to setup reference data in UCSC format so that tophatfusion post will run correctly. So for GRCh38 you will also need to create an accompanying hg38 folder at the same level and place the equivalent hg38.genome.fa and hg38.genome.fa.fai files there.
+
+*N.B. If the reference genome does have UCSC style chromosome names then it's not necessary to create the GRChXX equivalent.*
+
+Next, index files need to be built for each algorithm being used; deFuse, TopHat and Star as follows...
 
 ## Building defuse reference files
 To generate defuse index files for a particular reference and gene build:  
-1. Download the latest version of deFuse from [here] (http://sourceforge.net/projects/defuse/) and follow the 'deFuse code' and 'External Tools' sections of the installation instructions [here] (https://bitbucket.org/dranew/defuse#markdown-header-setup)
-2. Copy the following file in the defuse installation directory `<defuse-install-folder>/scripts/config.txt` to `/<ref-data-root>/<species>/<reference-genome-build>/<gene-build>/defuse-config.txt`
+Download the latest version of deFuse from [here] (http://sourceforge.net/projects/defuse/) and follow the 'deFuse code' and 'External Tools' sections of the installation instructions [here] (https://bitbucket.org/dranew/defuse#markdown-header-setup)    
+_N.B. If you're planning to use GRCh38/hg38 reference data, you will probably need to get the latest version of the following deFuse scripts from the github repository as they contain bug fixes for format changes between different reference versions; `config.txt` and `create_reference_dataset.pl`. You can find them by clicking the source link on the left-hand side of [this] (https://bitbucket.org/dranew/defuse) site, then the scripts section._  
+
+1. Copy the following file in the defuse installation directory `<defuse-install-folder>/scripts/config.txt` to `/<ref-data-root>/<species>/<reference-genome-build>/<gene-build>/defuse-config.txt`  
+1. Create a directory under `/<ref-data-root>/<species>/<reference-genome-build>/<gene-build>/` called `defuse-index`
+1. Edit the config file and update the following values:  
+
+ * source_directory = { the directory where the defuse software was installed }
+ * dataset_directory = { the full path of the defuse-index directory created in step 3. }
+ * Under the section titled `# Paths to external tools` provide full paths (including the name of the executable file itself) to the following software that you should have installed in step 1; samtools, bowtie, bowtie_build, blat, faToTwoBit, R, Rscript, gmap and gmap_build  
+
+4. Run the following script:  
+`<defuse-install-location>/scripts/create_reference_dataset.pl -c defuse-config.txt`  
+This will take a long time to run (approx 12 hours) but assuming the values in the updated config file (created in steps 2 and 3) are correct, the the defuse index files will be generated under  
+`/<ref-data-root>/<species>/<reference-genome-build>/<gene-build>/defuse-index`
+
