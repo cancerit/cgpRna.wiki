@@ -19,4 +19,4 @@ The reference data needs to have the following structure:
 ## Building defuse reference files
 To generate defuse index files for a particular reference and gene build:  
 1. Download the latest version of deFuse from [here] (http://sourceforge.net/projects/defuse/) and follow the 'deFuse code' and 'External Tools' sections of the installation instructions [here] (https://bitbucket.org/dranew/defuse#markdown-header-setup)
-2. Copy the following file in the defuse installation directory <defuse-install-folder>/scripts/config.txt to /<ref-data-root>/<species>/<reference-genome-build>/<gene-build>/defuse-config.txt
+2. Copy the following file in the defuse installation directory `<defuse-install-folder>/scripts/config.txt` to `/<ref-data-root>/<species>/<reference-genome-build>/<gene-build>/defuse-config.txt`
