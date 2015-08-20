@@ -43,3 +43,11 @@ _N.B. If you're planning to use GRCh38/hg38 reference data, you will probably ne
 This will take a long time to run (approx 12 hours) but assuming the values in the updated config file (created in steps 2 and 3) are correct, the the defuse index files will be generated under  
 `/<ref-data-root>/<species>/<reference-genome-build>/<gene-build>/defuse-index`
 
+## Building star reference files
+To generate the star reference data, 
+1. Create a folder at the level of the reference build:
+/<ref-data-root>/<species>/<reference-genome-build> e.g. <ref-data-root>/human/GRCh38/star-index
+1. Run the following command to generate the index files:
+`STAR-STAR_2.4.1c/STAR --runMode genomeGenerate --genomeDir <ref-data-root>/human/GRCh38/star-index --genomeFastaFiles <ref-data-root>/human/GRCh38/GRCh38.genome.fa --sjdbOverhang 99`
+N.B.The --sjdbOverhang attribute should be set to the read length-1. The RNA-seq data the pipeline was developed for, contained libraries of 2x75bp and 2x100bp. Where there is a mixture of read lengths like this it is recommended to base the parameter on the longer length so we used 99.
+We could also include a parameter to add annotated transcript information to the genome index which greatly improves mapping. From STAR version 2.4.1a onwards this can be included during the mapping step on the fly. We use this on the fly parameter in the pipeline: --sjdbGTFfile <ref-data-root>/human/GRCh38/77/Homo_sapiens.GRCh38.77.gtf so please ensure you have installed a version of STAR compatible with this functionality.
