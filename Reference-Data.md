@@ -50,8 +50,17 @@ To generate the star reference data:
 `/<ref-data-root>/<species>/<reference-genome-build>` e.g. `<ref-data-root>/human/GRCh38/star-index`
 
 1. Run the following command to generate the index files:
-`STAR-STAR_2.4.1c/STAR --runMode genomeGenerate --genomeDir <ref-data-root>/human/GRCh38/star-index --genomeFastaFiles <ref-data-root>/human/GRCh38/GRCh38.genome.fa --sjdbOverhang 99`
+`<STAR_INSTALLATION>/STAR --runMode genomeGenerate --genomeDir <ref-data-root>/human/GRCh38/star-index --genomeFastaFiles <ref-data-root>/human/GRCh38/GRCh38.genome.fa --sjdbOverhang 99`
 
 N.B._The --sjdbOverhang attribute should be set to the read length-1. The RNA-seq data the pipeline was developed for, contained libraries of 2x75bp and 2x100bp. Where there is a mixture of read lengths like this it is recommended to base the parameter on the longer length so we used 99._
 
 _It's also possible to add annotated transcript information to the genome index, at this stage, which greatly improves mapping. From STAR version 2.4.1a onwards this can be included during the mapping step on the fly which is what we use in the cgpRna star_fusion pipeline with parameter: --sjdbGTFfile <ref-data-root>/human/GRCh38/77/Homo_sapiens.GRCh38.77.gtf so please ensure you have installed a version of STAR compatible with this functionality._
+
+## Building tophat reference files
+TopHat uses bowtie as it's aligner so bowtie index files need to be generated. TopHat1 can use bowtie1 and TopHat2 is able to use bowtie1 or 2 indexes. The index files can be distiguished by the filetype which is .ebwt for bowtie1 and .bt2 for bowtie2. In order to build the indexes:
+1. Create a folder at the level of the reference build:
+`/<ref-data-root>/<species>/<reference-genome-build>` e.g. `<ref-data-root>/human/GRCh38/bowtie1`
+
+2. Run the following command to generate the index files:
+`<bowtie_installation>/bowtie-build <reference_fasta> <index_base_name>` e.g.
+`bowtie-1.1.1/bowtie-build Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa <ref-data-root>/human/GRCh38/bowtie1/GRCh38.primary.assembly`
