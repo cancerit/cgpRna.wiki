@@ -58,6 +58,7 @@ _It's also possible to add annotated transcript information to the genome index,
 
 ## Building tophat reference files
 TopHat uses bowtie as it's aligner so bowtie index files need to be generated. TopHat1 can use bowtie1 and TopHat2 is able to use bowtie1 or 2 indexes. The index files can be distiguished by the filetype which is .ebwt for bowtie1 and .bt2 for bowtie2. In order to build the indexes:
+
 1. Create a folder at the level of the reference build:
 `/<ref-data-root>/<species>/<reference-genome-build>` e.g. `<ref-data-root>/human/GRCh38/bowtie1`
 
