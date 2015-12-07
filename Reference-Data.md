@@ -63,5 +63,6 @@ TopHat uses bowtie as it's aligner so bowtie index files need to be generated. T
 `/<ref-data-root>/<species>/<reference-genome-build>` e.g. `<ref-data-root>/human/GRCh38/bowtie1`
 
 2. Run the following command to generate the index files:
-`<bowtie_installation>/bowtie-build <reference_fasta> <index_base_name>` e.g.
+`<bowtie_installation>/bowtie-build <reference_fasta> <index_base_name>` 
+e.g.
 `bowtie-1.1.1/bowtie-build Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa <ref-data-root>/human/GRCh38/bowtie1/GRCh38.primary.assembly`
