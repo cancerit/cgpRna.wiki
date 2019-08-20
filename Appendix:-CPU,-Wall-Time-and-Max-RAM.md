@@ -1,4 +1,4 @@
-cgpRna container (**v2.3.3**) was run using a human RNAseq sample (127 million raw read pairs) with 16/8/4 cores to evaluate its resource requirements. The stats are below. We used the three scripts in [wiki page 6](https://github.com/cancerit/cgpRna/wiki/6.-Use-the-Docker-container-with-Docker-or-Singularity).
+cgpRna container (**v2.3.3**) was run using a human RNA-Seq sample (127 million raw read pairs) with 16/8/4 cores to evaluate its resource requirements. The stats are below. We used the three scripts in [this page](https://github.com/cancerit/cgpRna/wiki/2.-Use-the-Docker-container).
 
 Based on the stats, we recommend using 4 cores for the mapping_qc_stat script, a single core for bigwig_htseq script and 8 cores for the infuse pipeline script. However, the infuse pipeline is able to take advantage of more cores.
 
