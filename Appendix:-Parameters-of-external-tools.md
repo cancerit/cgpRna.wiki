@@ -29,7 +29,7 @@ This page lists the parameters (command-line options) that cgpRna (version: 2.3.
 	--readFilesIn ${GZIPPED_FASTQ_1} ${GZIPPED_FASTQ_2}
 	```
 
-* HTSeq-count (Version 2.5.0c) mapping:
+* HTSeq-count (Version 0.7.2):
 
 	```bash
 	htseq-count \
