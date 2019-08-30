@@ -40,6 +40,6 @@ This page lists the parameters (command-line options) that cgpRna (version: 2.3.
 	--idattr="gene_id" \
 	--mode="union" \
 	--quiet \
-	$OUTDIR/tmpCollated.bam ${HTSEQ_GTF}
+	${OUTDIR}/tmpCollated.bam ${HTSEQ_GTF}
 	```
 
