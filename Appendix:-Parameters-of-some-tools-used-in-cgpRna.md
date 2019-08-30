@@ -32,4 +32,14 @@ STAR --runMode alignReads \
 * HTSeq-count (Version 2.5.0c) mapping:
 
 ```bash
+htseq-count \
+--format=bam \
+--order=name \
+--stranded="no" \
+--type="exon" \
+--idattr="gene_id" \
+--mode="union" \
+--quiet \
+$OUTDIR/tmpCollated.bam ${HTSEQ_GTF}
 ```
+
